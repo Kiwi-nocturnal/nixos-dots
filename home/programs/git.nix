@@ -9,8 +9,8 @@ in
 
     settings = {
       user = {
-        userName = pigeon.git.userName;
-        userEmail = pigeon.git.userEmail;
+        name = pigeon.git.userName;
+        email = pigeon.git.userEmail;
       };
 
       init.defaultBranch = "main";

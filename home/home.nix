@@ -27,6 +27,7 @@
   home.packages = with pkgs;[
   # Editor
   neovim
+  zed-editor
   
   # Terminal
   alacritty
@@ -49,7 +50,10 @@
   eza
   bat
   jq
-
+  wl-color-picker
+  grim
+  slurp
+  zenity
   # Clipboard
   wl-clipboard
 
