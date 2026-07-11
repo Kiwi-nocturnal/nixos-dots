@@ -4,6 +4,15 @@
 
 { config, pkgs, inputs, ... }:
 
+let
+  sddm-astronaut = (pkgs.sddm-astronaut.override {
+    embeddedTheme = "jake_the_dog";
+
+    themeConfig = {
+      HeaderTextColor = "#d5c4a1";
+    };
+  });
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -87,8 +96,17 @@
   nixpkgs.config.allowUnfree = true;
 
   # Sddm
-  services.displayManager.sddm.enable = true;
   services.xserver.enable = true; # Needed for sddm idk
+  services.displayManager.sddm = {
+    enable = true;
+    package = pkgs.kdePackages.sddm;
+
+    extraPackages = with pkgs; [
+      kdePackages.qtmultimedia
+    ];
+
+    theme = "sddm-astronaut-theme";
+  };
 
   programs.niri.enable = true;
 
@@ -98,6 +116,7 @@
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     git
     wget
+    sddm-astronaut	#astronaut theme yaaaaay
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
