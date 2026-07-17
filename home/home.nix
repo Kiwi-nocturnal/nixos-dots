@@ -20,6 +20,7 @@
     ./programs/git.nix
     ./desktop/niri.nix
     ./desktop/waybar.nix
+    ./desktop/starship.nix
   ];
 
   # The home.packages option allows you to install Nix packages into your
@@ -36,9 +37,12 @@
   brave
 
   # Looks and shi..
+  fastfetch
+  cmatrix
+  cowsay
+  cbonsai
 
   #System Utils
-  fastfetch
   git 
   btop
   wget
@@ -54,6 +58,7 @@
   grim
   slurp
   zenity
+
   # Clipboard
   wl-clipboard
 
@@ -85,6 +90,9 @@
 
   # Fonts
   nerd-fonts.jetbrains-mono
+
+  # Hello
+  hello
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     # pkgs.hello
@@ -135,7 +143,7 @@
   #  /etc/profiles/per-user/mashater/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    # EDITOR = "emacs";
+    EDITOR = "nvim";
   };
 
   # Let Home Manager install and manage itself.

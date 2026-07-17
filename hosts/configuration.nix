@@ -95,6 +95,43 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Set zsh as default shell for new users
+  users.defaultUserShell = pkgs.zsh;
+
+  # Enable Zsh and configure Oh-My-Zsh
+  programs.zsh = {
+    enable = true;
+    enableCompletion =  true;
+    enableLsColors = true;
+    ohMyZsh = {
+      enable = true;
+      plugins = [ "git" ];
+    };
+    autosuggestions = {
+      enable = true ;
+    };
+    syntaxHighlighting = {
+      enable = true;
+    };
+    shellAliases = {
+      update = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
+      upgrade = "nixos flake update";
+      s = "sudo";
+    };
+    histSize = 5000;
+    histFile = "$HOME/.zsh_history";
+    setOptions = [
+      "HIST_IGNORE_DUPS"
+      "SHARE_HISTORY"
+      "HIST_FCNTL_LOCK"
+    ];
+  };
+
+  # Ensure Zsh is in /etc/shells for display managers like GDM
+  environment.shells = [ pkgs.zsh ];
+
+  programs.starship.enable= true;
+
   # Sddm
   services.xserver.enable = true; # Needed for sddm idk
   services.displayManager.sddm = {
@@ -117,6 +154,7 @@ in
     git
     wget
     sddm-astronaut	#astronaut theme yaaaaay
+    quickshell
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
