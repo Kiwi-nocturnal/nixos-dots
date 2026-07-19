@@ -61,10 +61,6 @@
   slurp
   zenity
 
-  # Apps
-  discord
-
-
   # Clipboard
   wl-clipboard
 
