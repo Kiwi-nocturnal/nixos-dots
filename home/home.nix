@@ -21,6 +21,7 @@
     ./desktop/niri.nix
     ./desktop/waybar.nix
     ./desktop/starship.nix
+    ./desktop/fastfetch.nix
   ];
 
   # The home.packages option allows you to install Nix packages into your
@@ -41,6 +42,7 @@
   cmatrix
   cowsay
   cbonsai
+  cava
 
   #System Utils
   git 
@@ -58,6 +60,10 @@
   grim
   slurp
   zenity
+
+  # Apps
+  discord
+
 
   # Clipboard
   wl-clipboard

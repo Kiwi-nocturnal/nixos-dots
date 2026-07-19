@@ -85,7 +85,7 @@ input {
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    mode "1920x1080@120.030"
+    mode "1920x1080@60.00"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
     scale 2
@@ -104,6 +104,7 @@ input {
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
     position x=1280 y=0
+    backdrop-color "#001100"
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -121,6 +122,9 @@ layout {
     //   together with the previously focused column.
     center-focused-column "never"
 
+    // single smol window = always center
+    always-center-single-column
+
     // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
     preset-column-widths {
         // Proportion sets the width as a fraction of the output width, taking gaps into account.
@@ -129,6 +133,7 @@ layout {
         proportion 0.33333
         proportion 0.5
         proportion 0.66667
+	proportion 1.0
 
         // Fixed sets the width in logical pixels exactly.
         // fixed 1920
@@ -248,6 +253,7 @@ layout {
 
         // You can also change the shadow color and opacity.
         color "rgba(15, 15, 15, 0.8)"
+        inactive-color "rgba(15, 15, 15, 0.8)"
     }
 
     // Struts shrink the area occupied by windows, similarly to layer-shell panels.
@@ -278,7 +284,7 @@ spawn-at-startup "mako"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-    // skip-at-startup
+    skip-at-startup
 }
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -333,6 +339,11 @@ window-rule {
     background-effect {
 	blur true
     }
+}
+
+window-rule {
+   match app-id="brave-browser"
+   open-maximized true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -627,7 +638,7 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
+    Print { screenshot show-pointer=false; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 

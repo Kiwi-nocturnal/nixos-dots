@@ -113,6 +113,9 @@ in
     syntaxHighlighting = {
       enable = true;
     };
+    interactiveShellInit = ''
+      fastfetch
+    '';
     shellAliases = {
       update = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
       upgrade = "nixos flake update";
@@ -151,6 +154,7 @@ in
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    kitty # Required for hyprland i guess
     git
     wget
     sddm-astronaut	#astronaut theme yaaaaay
