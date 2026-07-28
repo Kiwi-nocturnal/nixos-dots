@@ -88,7 +88,13 @@ in
     # also pass inputs to home-manager modules
     extraSpecialArgs = { inherit inputs; };
     users = {
-      "mashater" = import ../home/home.nix;
+      "mashater" = {
+        nixpkgs.config.allowUnfree = true;
+
+	imports = [
+	  ../home/home.nix
+	];
+      };
     };
   };
 
@@ -120,6 +126,7 @@ in
       update = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
       upgrade = "nixos flake update";
       s = "sudo";
+      bt = "bluetoothctl";
     };
     histSize = 5000;
     histFile = "$HOME/.zsh_history";
@@ -148,7 +155,7 @@ in
     theme = "sddm-astronaut-theme";
   };
 
-  programs.niri.enable = true;
+  programs.hyprland.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -159,6 +166,10 @@ in
     wget
     sddm-astronaut	#astronaut theme yaaaaay
     quickshell
+    os-prober
+
+    # The rose pine hyprcursor
+    inputs.rose-pine-hyprcursor.packages.${pkgs.system}.default
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
