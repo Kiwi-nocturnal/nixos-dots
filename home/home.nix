@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -18,15 +18,19 @@
   imports = [
     ./programs/kitty.nix
     ./programs/git.nix
-    ./desktop/niri.nix
     ./desktop/waybar.nix
     ./desktop/starship.nix
     ./desktop/fastfetch.nix
+    ./desktop/hyprland.nix
   ];
+
+  programs.discord.enable = true;
 
   # The home.packages option allows you to install Nix packages into your
   # environment.
-  home.packages = with pkgs;[
+  home.packages =
+  [ inputs.self.packages.${pkgs.system}.tide-island ]
+  ++ (with pkgs;[
   # Editor
   neovim
   zed-editor
@@ -77,7 +81,7 @@
 
   # Notifications
   libnotify
-  mako
+  #mako
 
   # Launcher
   fuzzel
@@ -111,7 +115,7 @@
     # (pkgs.writeShellScriptBin "my-hello" ''
     #   echo "Hello, ${config.home.username}!"
     # '')
-  ];
+  ]);
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.

@@ -30,8 +30,7 @@
       scrollbar_handle_opacity = 0.2;
 
       # Color Scheme
-      background_opacity = 0.8;
-      background_blur = 20;
+      background_opacity = 0.7;
     };
   };
 }
