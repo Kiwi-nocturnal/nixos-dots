@@ -101,6 +101,9 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Steam
+  programs.steam.enable = true;
+
   # Set zsh as default shell for new users
   users.defaultUserShell = pkgs.zsh;
 

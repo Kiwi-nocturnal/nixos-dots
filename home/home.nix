@@ -30,6 +30,7 @@
   # environment.
   home.packages =
   [ inputs.self.packages.${pkgs.system}.tide-island ]
+#     inputs.self.packages.${pkgs.system}.mindustry ]
   ++ (with pkgs;[
   # Editor
   neovim

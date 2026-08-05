@@ -20,25 +20,32 @@
     };
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
-    # use "nixos", or your hostname as the name of the configuration
-    # it's a better practice than "default" shown in the video
-    packages.x86_64-linux.tide-island =
+  outputs = { self, nixpkgs, ... }@inputs:
     let
+      system = "x86_64-linux";
+
       pkgs = import nixpkgs {
-        system = "x86_64-linux";
+        inherit system;
       };
     in
-      pkgs.callPackage ./packages/tide-island.nix {
-        inherit inputs;
+    {
+      packages.${system} = {
+        tide-island = pkgs.callPackage ./packages/tide-island.nix {
+          inherit inputs;
+        };
+
+        #mindustry = pkgs.callPackage ./packages/mindustry.nix { };
       };
 
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = {inherit inputs;};
-      modules = [
-        ./hosts/configuration.nix
-        inputs.home-manager.nixosModules.default
-      ];
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inherit inputs;
+        };
+
+        modules = [
+          ./hosts/configuration.nix
+          inputs.home-manager.nixosModules.default
+        ];
+      };
     };
-  };
 }
