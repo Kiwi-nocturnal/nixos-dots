@@ -170,6 +170,10 @@ in
     sddm-astronaut	#astronaut theme yaaaaay
     quickshell
     os-prober
+    python3
+    go
+    gopls
+    gcc
 
     # The rose pine hyprcursor
     inputs.rose-pine-hyprcursor.packages.${pkgs.system}.default

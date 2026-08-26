@@ -1,4 +1,4 @@
----------------------
+--------------------
 ---- MY PROGRAMS ----
 ---------------------
 
@@ -7,6 +7,7 @@ local terminal    = "kitty"
 local fileManager = "nautilus"
 local menu        = "rofi -show drun"
 local browser	  = "brave"
+local ide	  = "zeditor"
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -25,11 +26,12 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(ide))
 
 -- Tide Island
 hl.bind("SUPER + Tab", hl.dsp.exec_cmd("tide-ipc call overview toggle"))
 hl.bind("SUPER + Right", hl.dsp.exec_cmd("tide-ipc call tide swipeRight"))
--- hl.bind("SUPER + Left", hl.dsp.exec_cmd("tide-ipc call tide showCustom"))
+hl.bind("SUPER + Left", hl.dsp.exec_cmd("tide-ipc call tide showCustom"))
 hl.bind("SUPER + Down", hl.dsp.exec_cmd("tide-ipc call tide showClock"))
 -- hl.bind("SUPER + X", hl.dsp.exec_cmd("tide-ipc call tide togglePlayer"))
 -- hl.bind("SUPER + C", hl.dsp.exec_cmd("tide-ipc call tide toggleControlCenter"))

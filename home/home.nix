@@ -25,6 +25,19 @@
   ];
 
   programs.discord.enable = true;
+  programs.hyprshot = {
+    enable = true;
+    saveLocation = "$HOME/Pictures/Screenshots";
+  };
+
+  programs.obsidian = {
+    enable = true;
+    vaults.notes.target = "Documents/Obsidian";
+    defaultSettings.app = {
+      alwaysUpdateLinks = true;
+      spellcheck = true;
+    };
+  };
 
   # The home.packages option allows you to install Nix packages into your
   # environment.
@@ -61,10 +74,27 @@
   eza
   bat
   jq
+  yt-dlp
   wl-color-picker
   grim
   slurp
   zenity
+
+  # Dev Stuff
+  sqlite
+
+  # Imp stuff idk
+  xdg-desktop-portal-hyprland
+
+  # Cool Shit
+  sherlock
+  nmap
+  burpsuite
+  metasploit
+  sqlmap
+  john
+  hashcat
+  wireshark
 
   # Clipboard
   wl-clipboard
@@ -79,6 +109,7 @@
   # File Manager
   yazi
   nautilus
+  kdePackages.dolphin
 
   # Notifications
   libnotify
